@@ -35,21 +35,43 @@
                             {{ $t("No Monitors") }}
                         </div>
 
-                        <!-- Monitor List -->
-                        <!-- animation is not working, no idea why -->
-                        <Draggable
-                            v-model="group.element.monitorList"
-                            class="monitor-list"
-                            group="same-group"
-                            :disabled="!editMode"
-                            :animation="100"
-                            item-key="id"
-                        >
-                            <template #item="monitor">
-                                <div class="item" data-testid="monitor">
-                                    <div class="row">
-                                        <div class="col-9 col-xl-6 small-padding">
-                                            <div class="info">
+                    <!-- Monitor List -->
+                    <!-- animation is not working, no idea why -->
+                    <Draggable
+                        v-model="group.element.monitorList"
+                        class="monitor-list"
+                        group="same-group"
+                        :disabled="!editMode"
+                        :animation="100"
+                        item-key="id"
+                    >
+                        <template #item="monitor">
+                            <div class="item" data-testid="monitor">
+                                <div class="row">
+                                    <div class="col-9 col-md-8 small-padding">
+                                        <div class="info">
+                                            <font-awesome-icon v-if="editMode" icon="arrows-alt-v" class="action drag me-3" />
+                                            <font-awesome-icon v-if="editMode" icon="times" class="action remove me-3" @click="removeMonitor(group.index, monitor.index)" />
+
+                                            <Uptime :monitor="monitor.element" type="24" :pill="true" />
+                                            <a
+                                                v-if="showLink(monitor)"
+                                                :href="monitor.element.url"
+                                                class="item-name"
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                data-testid="monitor-name"
+                                            >
+                                                {{ monitor.element.name }}
+                                            </a>
+
+                                            <p v-else class="item-name" data-testid="monitor-name"> {{ monitor.element.name }} </p>
+
+                                            <p class="item-version"> {{ getLastHeartbeatMessage(monitor) }} </p>
+
+                                            <span
+                                                title="Setting"
+                                            >
                                                 <font-awesome-icon
                                                     v-if="editMode"
                                                     icon="arrows-alt-v"
@@ -248,6 +270,23 @@ export default {
         },
 
         /**
+         * Get the Last Heartbeat Message from the Monitor
+         * @param {Object} monitor Monitor to check
+         * @returns {string}
+         */
+         getLastHeartbeatMessage(monitor) {
+            let list = this.$root.heartbeatList[monitor.element.id];
+            if (list === undefined || list.length === 0) {
+                return "";
+            }
+            let message = list[list.length - 1].msg;
+            if (message === "No heartbeat in the time window") {
+                message = "";
+            }
+            return message;
+        },
+
+        /**
          * Should a link to the monitor be shown?
          * Attempts to guess if a link should be shown based upon if
          * sendUrl is set and if the URL is default or not.
@@ -346,6 +385,14 @@ export default {
 }
 
 .item-name {
+    padding-left: 5px;
+    padding-right: 5px;
+    margin: 0;
+    display: inline-block;
+}
+
+.item-version {
+    font-size: 12px;
     padding-left: 5px;
     padding-right: 5px;
     margin: 0;
