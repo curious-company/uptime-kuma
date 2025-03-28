@@ -75,6 +75,11 @@
                     <label class="form-check-label" for="showTags">{{ $t("Show Tags") }}</label>
                 </div>
 
+                <div class="my-3 form-check form-switch">
+                    <input id="showMessage" v-model="config.showMessage" class="form-check-input" type="checkbox" data-testid="show-message-checkbox">
+                    <label class="form-check-label" for="showMessage">{{ $t("Show Message") }}</label>
+                </div>
+
                 <!-- Show Powered By -->
                 <div class="my-3 form-check form-switch">
                     <input
@@ -489,12 +494,7 @@
                     👀 {{ $t("statusPageNothing") }}
                 </div>
 
-                <PublicGroupList
-                    :edit-mode="enableEditMode"
-                    :show-tags="config.showTags"
-                    :show-certificate-expiry="config.showCertificateExpiry"
-                    :show-only-last-heartbeat="config.showOnlyLastHeartbeat"
-                />
+                <PublicGroupList :edit-mode="enableEditMode" :show-tags="config.showTags" :show-message="config.showMessage" :show-certificate-expiry="config.showCertificateExpiry" />
             </div>
 
             <!-- Past Incidents -->
