@@ -35,43 +35,21 @@
                             {{ $t("No Monitors") }}
                         </div>
 
-                    <!-- Monitor List -->
-                    <!-- animation is not working, no idea why -->
-                    <Draggable
-                        v-model="group.element.monitorList"
-                        class="monitor-list"
-                        group="same-group"
-                        :disabled="!editMode"
-                        :animation="100"
-                        item-key="id"
-                    >
-                        <template #item="monitor">
-                            <div class="item" data-testid="monitor">
-                                <div class="row">
-                                    <div class="col-9 col-md-8 small-padding">
-                                        <div class="info">
-                                            <font-awesome-icon v-if="editMode" icon="arrows-alt-v" class="action drag me-3" />
-                                            <font-awesome-icon v-if="editMode" icon="times" class="action remove me-3" @click="removeMonitor(group.index, monitor.index)" />
-
-                                            <Uptime :monitor="monitor.element" type="24" :pill="true" />
-                                            <a
-                                                v-if="showLink(monitor)"
-                                                :href="monitor.element.url"
-                                                class="item-name"
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                data-testid="monitor-name"
-                                            >
-                                                {{ monitor.element.name }}
-                                            </a>
-
-                                            <p v-else class="item-name" data-testid="monitor-name"> {{ monitor.element.name }} </p>
-                                            <div v-if="showMessage" class="item-message">
-                                                <p> {{ getLastHeartbeatMessage(monitor) }} </p>
-                                            </div>
-                                            <span
-                                                title="Setting"
-                                            >
+                        <!-- Monitor List -->
+                        <!-- animation is not working, no idea why -->
+                        <Draggable
+                            v-model="group.element.monitorList"
+                            class="monitor-list"
+                            group="same-group"
+                            :disabled="!editMode"
+                            :animation="100"
+                            item-key="id"
+                        >
+                            <template #item="monitor">
+                                <div class="item" data-testid="monitor">
+                                    <div class="row">
+                                        <div class="col-9 col-md-8 small-padding">
+                                            <div class="info">
                                                 <font-awesome-icon
                                                     v-if="editMode"
                                                     icon="arrows-alt-v"
@@ -92,6 +70,23 @@
                                                     data-testid="monitor-settings"
                                                     @click="$refs.monitorSettingDialog.show(group, monitor)"
                                                 />
+
+                                                <Uptime :monitor="monitor.element" type="24" :pill="true" />
+                                                <a
+                                                    v-if="showLink(monitor)"
+                                                    :href="monitor.element.url"
+                                                    class="item-name"
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    data-testid="monitor-name"
+                                                >
+                                                    {{ monitor.element.name }}
+                                                </a>
+                                                <p v-else class="item-name" data-testid="monitor-name"> {{ monitor.element.name }} </p>
+                                                <div v-if="showMessage" class="item-message">
+                                                    <p> {{ getLastHeartbeatMessage(monitor) }} </p>
+                                                </div>
+
                                                 <Status
                                                     v-if="showOnlyLastHeartbeat"
                                                     :status="statusOfLastHeartbeat(monitor.element.id)"
