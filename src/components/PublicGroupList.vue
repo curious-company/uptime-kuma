@@ -48,7 +48,7 @@
                             <template #item="monitor">
                                 <div class="item" data-testid="monitor">
                                     <div class="row">
-                                        <div class="col-9 col-md-8 small-padding">
+                                        <div class="col-9 col-xl-6 small-padding">
                                             <div class="info">
                                                 <font-awesome-icon
                                                     v-if="editMode"
@@ -71,22 +71,6 @@
                                                     @click="$refs.monitorSettingDialog.show(group, monitor)"
                                                 />
 
-                                                <Uptime :monitor="monitor.element" type="24" :pill="true" />
-                                                <a
-                                                    v-if="showLink(monitor)"
-                                                    :href="monitor.element.url"
-                                                    class="item-name"
-                                                    target="_blank"
-                                                    rel="noopener noreferrer"
-                                                    data-testid="monitor-name"
-                                                >
-                                                    {{ monitor.element.name }}
-                                                </a>
-                                                <p v-else class="item-name" data-testid="monitor-name"> {{ monitor.element.name }} </p>
-                                                <div v-if="showMessage" class="item-message">
-                                                    <p> {{ getLastHeartbeatMessage(monitor) }} </p>
-                                                </div>
-
                                                 <Status
                                                     v-if="showOnlyLastHeartbeat"
                                                     :status="statusOfLastHeartbeat(monitor.element.id)"
@@ -105,6 +89,9 @@
                                                 <p v-else class="item-name" data-testid="monitor-name">
                                                     {{ monitor.element.name }}
                                                 </p>
+                                                <div v-if="showMessage" class="item-message">
+                                                    <p> {{ getLastHeartbeatMessage(monitor) }} </p>
+                                                </div>
                                             </div>
                                             <div class="extra-info">
                                                 <div
